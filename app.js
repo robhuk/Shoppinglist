@@ -35,8 +35,115 @@ async function deliverCanvasImage(canvas,filename,successMessage){
     toast(successMessage);
   },"image/png");
 }
-$("#imageBtn").onclick=()=>{const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");const scale=2,w=760,pad=34,line=31;let lines=[data.listName||"SHOPPING LIST",""];groups.forEach(g=>{const a=data.items.filter(x=>x.group===g);if(a.length){lines.push(g.toUpperCase());if(data.shops[g])lines.push("Shop: "+data.shops[g]);a.forEach(x=>lines.push((x.done?"☑ ":"☐ ")+x.name));lines.push("")}});canvas.width=w*scale;canvas.height=Math.max(170,(lines.length*line+pad*2))*scale;ctx.scale(scale,scale);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,canvas.height/scale);let y=pad;lines.forEach((s,i)=>{ctx.fillStyle=data.receiptStyle?"#111":(i===0?"#a50034":"#222");ctx.font=data.receiptStyle?(i===0?"bold 24px monospace":(groups.includes(s)?"bold 17px monospace":"15px monospace")):(i===0?"bold 24px Arial":(groups.includes(s)?"bold 17px Arial":"15px Arial"));ctx.fillText(s, pad,y);y+=line});deliverCanvasImage(canvas,"shopping-list.png","Image saved")};
-$("#thermalImageBtn").onclick=()=>{const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");const scale=2,width=400,pad=22,line=27;let lines=[{text:data.listName||"SHOPPING LIST",type:"title"}];groups.forEach(g=>{const a=data.items.filter(x=>x.group===g);if(a.length){lines.push({text:g.toUpperCase(),type:"heading"});if(data.shops[g])lines.push({text:data.shops[g],type:"shop"});a.forEach(x=>lines.push({text:(x.done?"☑ ":"☐ ")+x.name,type:x.done?"done":"item"}));lines.push({text:"",type:"space"})}});if(data.notes?.trim()){lines.push({text:"NOTES",type:"heading"});data.notes.trim().split("\n").forEach(t=>lines.push({text:t,type:"item"}))}const height=Math.max(150, pad*2+lines.reduce((n,x)=>n+(x.type==="title"?34:x.type==="heading"?29:x.type==="space"?12:line),0));canvas.width=width*scale;canvas.height=height*scale;ctx.scale(scale,scale);ctx.fillStyle="#fff";ctx.fillRect(0,0,width,height);let y=pad;lines.forEach(x=>{if(x.type==="title"){ctx.font=data.receiptStyle?"bold 21px monospace":"bold 21px Arial";ctx.fillStyle="#111";ctx.fillText(x.text,pad,y+20);y+=34}else if(x.type==="heading"){y+=5;ctx.font=data.receiptStyle?"bold 15px monospace":"bold 15px Arial";ctx.fillStyle="#111";ctx.fillText(x.text,pad,y+17);y+=29;ctx.fillRect(pad,y-3,width-pad*2,1)}else if(x.type==="shop"){ctx.font=data.receiptStyle?"bold 12px monospace":"bold 12px Arial";ctx.fillStyle="#444";ctx.fillText("Shop: "+x.text,pad,y+16);y+=line}else if(x.type==="space"){y+=12}else{ctx.font=data.receiptStyle?"13px monospace":"13px Arial";ctx.fillStyle=x.type==="done"?"#888":"#111";let text=x.text,max=width-pad*2;const words=text.split(" ");let row="";for(const word of words){const test=row?row+" "+word:word;if(ctx.measureText(test).width>max&&row){ctx.fillText(row,pad,y+16);y+=line;row=word}else row=test}if(row)ctx.fillText(row,pad,y+16);if(x.type==="done"){ctx.strokeStyle="#888";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad+15,y+10);ctx.lineTo(pad+15+ctx.measureText(row).width,y+10);ctx.stroke()}y+=line}});deliverCanvasImage(canvas,"shopping-list-50mm.png","50 mm image saved")};
+$("#imageBtn").onclick=()=>{
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  const scale=2,w=760,pad=34,line=31,receipt=!!data.receiptStyle;
+  let lines=[{text:data.listName||"SHOPPING LIST",type:"title"}];
+  groups.forEach(g=>{
+    const a=data.items.filter(x=>x.group===g);
+    if(!a.length)return;
+    lines.push({text:g.toUpperCase(),type:"heading"});
+    if(data.shops[g])lines.push({text:"Shop: "+data.shops[g],type:"shop"});
+    a.forEach(x=>lines.push({text:(x.done?"☑ ":"☐ ")+x.name,type:x.done?"done":"item"}));
+    lines.push({text:"",type:"space"});
+  });
+  if(data.notes?.trim()){
+    lines.push({text:"NOTES",type:"heading"});
+    data.notes.trim().split("\n").forEach(t=>lines.push({text:t,type:"item"}));
+  }
+  if(receipt)lines.push({text:"*** END OF LIST ***",type:"end"});
+  const height=Math.max(190,pad*2+lines.reduce((n,x)=>n+(x.type==="title"?46:x.type==="heading"?36:x.type==="space"?15:x.type==="end"?42:line),0));
+  canvas.width=w*scale;canvas.height=height*scale;ctx.scale(scale,scale);
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,w,height);
+  let y=pad;
+  const rule=()=>{ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle="#222";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke();ctx.restore()};
+  lines.forEach(x=>{
+    if(x.type==="title"){
+      ctx.fillStyle="#111";ctx.textAlign=receipt?"center":"left";
+      ctx.font=receipt?"bold 25px 'Courier New',monospace":"bold 24px Arial";
+      ctx.fillText(receipt?x.text.toUpperCase():x.text,receipt?w/2:pad,y+23);
+      y+=receipt?38:line;
+      if(receipt){rule();y+=15}
+    }else if(x.type==="heading"){
+      if(receipt){rule();y+=7}
+      ctx.fillStyle="#111";ctx.textAlign=receipt?"center":"left";
+      ctx.font=receipt?"bold 17px 'Courier New',monospace":"bold 17px Arial";
+      ctx.fillText(x.text,receipt?w/2:pad,y+19);y+=receipt?31:line;
+    }else if(x.type==="shop"){
+      ctx.fillStyle="#333";ctx.textAlign=receipt?"center":"left";
+      ctx.font=receipt?"bold 14px 'Courier New',monospace":"bold 14px Arial";
+      ctx.fillText(x.text,receipt?w/2:pad,y+17);y+=line;
+    }else if(x.type==="space"){y+=receipt?15:line}
+    else if(x.type==="end"){
+      rule();y+=10;ctx.font="bold 14px 'Courier New',monospace";ctx.fillStyle="#111";ctx.textAlign="center";ctx.fillText(x.text,w/2,y+16);y+=32;
+    }else{
+      ctx.font=receipt?"15px 'Courier New',monospace":"15px Arial";
+      ctx.fillStyle=x.type==="done"?"#888":"#222";ctx.textAlign="left";
+      const max=w-pad*2,words=x.text.split(/\s+/);let row="",rows=[];
+      for(const word of words){const test=row?row+" "+word:word;if(ctx.measureText(test).width>max&&row){rows.push(row);row=word}else row=test}
+      if(row)rows.push(row);
+      rows.forEach((r,i)=>{const yy=y+18+i*line;ctx.fillText(r,pad,yy);if(x.type==="done"){ctx.strokeStyle="#888";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,yy-5);ctx.lineTo(pad+ctx.measureText(r).width,yy-5);ctx.stroke()}});
+      y+=Math.max(1,rows.length)*line;
+    }
+  });
+  deliverCanvasImage(canvas,"shopping-list.png","Image saved");
+};
+$("#thermalImageBtn").onclick=()=>{
+  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+  const scale=3,width=400,pad=22,line=27,receipt=!!data.receiptStyle;
+  let lines=[{text:data.listName||"SHOPPING LIST",type:"title"}];
+  groups.forEach(g=>{
+    const a=data.items.filter(x=>x.group===g);
+    if(!a.length)return;
+    lines.push({text:g.toUpperCase(),type:"heading"});
+    if(data.shops[g])lines.push({text:"Shop: "+data.shops[g],type:"shop"});
+    a.forEach(x=>lines.push({text:(x.done?"☑ ":"☐ ")+x.name,type:x.done?"done":"item"}));
+    lines.push({text:"",type:"space"});
+  });
+  if(data.notes?.trim()){
+    lines.push({text:"NOTES",type:"heading"});
+    data.notes.trim().split("\n").forEach(t=>lines.push({text:t,type:"item"}));
+  }
+  if(receipt)lines.push({text:"*** END OF LIST ***",type:"end"});
+  const height=Math.max(150,pad*2+lines.reduce((n,x)=>n+(x.type==="title"?40:x.type==="heading"?34:x.type==="space"?14:x.type==="end"?40:line),0));
+  canvas.width=width*scale;canvas.height=height*scale;ctx.scale(scale,scale);
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,width,height);
+  let y=pad;
+  const rule=()=>{ctx.save();ctx.setLineDash([4,3]);ctx.strokeStyle="#222";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();ctx.restore()};
+  lines.forEach(x=>{
+    if(x.type==="title"){
+      ctx.fillStyle="#111";ctx.textAlign=receipt?"center":"left";
+      ctx.font=receipt?"bold 18px 'Courier New',monospace":"bold 21px Arial";
+      ctx.fillText(receipt?x.text.toUpperCase():x.text,receipt?width/2:pad,y+20);
+      y+=receipt?32:34;
+      if(receipt){rule();y+=12}
+    }else if(x.type==="heading"){
+      if(receipt){rule();y+=6}
+      ctx.font=receipt?"bold 13px 'Courier New',monospace":"bold 15px Arial";
+      ctx.fillStyle="#111";ctx.textAlign=receipt?"center":"left";
+      ctx.fillText(x.text,receipt?width/2:pad,y+16);y+=receipt?27:29;
+    }else if(x.type==="shop"){
+      ctx.font=receipt?"bold 11px 'Courier New',monospace":"bold 12px Arial";
+      ctx.fillStyle="#444";ctx.textAlign=receipt?"center":"left";
+      ctx.fillText(x.text,receipt?width/2:pad,y+15);y+=line;
+    }else if(x.type==="space"){y+=receipt?14:12}
+    else if(x.type==="end"){
+      rule();y+=8;ctx.font="bold 11px 'Courier New',monospace";ctx.fillStyle="#111";ctx.textAlign="center";ctx.fillText(x.text,width/2,y+15);y+=30;
+    }else{
+      ctx.font=receipt?"12px 'Courier New',monospace":"13px Arial";
+      ctx.fillStyle=x.type==="done"?"#888":"#111";ctx.textAlign="left";
+      const max=width-pad*2,words=x.text.split(/\s+/);let row="",rows=[];
+      for(const word of words){const test=row?row+" "+word:word;if(ctx.measureText(test).width>max&&row){rows.push(row);row=word}else row=test}
+      if(row)rows.push(row);
+      rows.forEach((r,i)=>{
+        const yy=y+16+i*line;ctx.fillText(r,pad,yy);
+        if(x.type==="done"){ctx.strokeStyle="#888";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,yy-4);ctx.lineTo(pad+ctx.measureText(r).width,yy-4);ctx.stroke()}
+      });
+      y+=Math.max(1,rows.length)*line;
+    }
+  });
+  deliverCanvasImage(canvas,"shopping-list-50mm.png","50 mm image saved");
+};
 let refreshingAfterUpdate=false;
 if("serviceWorker" in navigator){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
