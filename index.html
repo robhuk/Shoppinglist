@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a50034"><meta name="description" content="An offline shopping list that stays on your device.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"><title>ShopList</title>
+</head>
+<body>
+<header><div class="brand"><span class="bag">✓</span><div><h1>ShopList</h1><p>Your list, all in one place</p></div></div><span id="saveState" class="save-state">● Saved locally</span></header>
+<main>
+<section class="toolbar">
+  <button id="copyBtn" class="secondary">Copy list</button>
+  <button id="printBtn" class="secondary">Print list</button>
+  <button id="thermalBtn" class="secondary">50 mm print</button>
+  <button id="imageBtn" class="secondary">Save image</button>
+  <button id="thermalImageBtn" class="secondary">50 mm image</button>
+</section>
+<div class="list-head"><div><h2>Shopping list</h2><p id="summary">0 items</p></div><button id="clearBtn" class="danger">Clear all</button></div>
+<div id="categories" class="categories"></div>
+<section class="notes"><label for="listName">List name <span>(optional)</span></label><input id="listName" maxlength="50" placeholder="e.g. Weekly shop"></section>
+<footer>Stored on this device · Works offline</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
