@@ -10,3 +10,9 @@ header{padding-top:calc(14px + env(safe-area-inset-top))}
 main{width:100%;max-width:760px;margin-inline:auto;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 button,input,textarea{touch-action:manipulation}
 @media(max-width:380px){main{padding-left:10px;padding-right:10px}.toolbar{gap:6px}.toolbar button{padding:10px 7px;font-size:12px}.save-state{font-size:10px}}
+
+
+/* Accessibility: larger default text and adjustable text size */
+:root { --shoplist-text-scale: 1.5; }
+html { font-size: calc(100% * var(--shoplist-text-scale)); }
+body { font-size: 1rem; }

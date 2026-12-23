@@ -29,4 +29,19 @@
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
+
+<section class="text-size-setting" aria-label="Text size settings">
+  <label for="textSizeSelect">Text size</label>
+  <select id="textSizeSelect">
+    <option value="1.25">Normal</option>
+    <option value="1.5" selected>Large (+50%)</option>
+    <option value="1.75">Extra large (+75%)</option>
+    <option value="2">Largest (+100%)</option>
+  </select>
+</section>
 </body></html>
+<style>
+.text-size-setting{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fff}
+.text-size-setting label{font-weight:700}
+.text-size-setting select{font:inherit;padding:8px;border:1px solid #aaa;border-radius:7px;max-width:100%}
+</style>
