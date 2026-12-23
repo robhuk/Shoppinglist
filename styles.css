@@ -2,3 +2,11 @@
 .notes .note-label{display:block;margin-top:13px}.notes textarea{width:100%;resize:vertical;border:1px solid #ddd;border-radius:9px;padding:10px;font:14px inherit;min-height:75px}.receipt-toggle{display:flex;align-items:center;gap:7px;margin-top:13px;font-size:12px;font-weight:600}.receipt-toggle input{accent-color:#a50034}.receipt-toggle span{font-weight:400;color:#777}
 
 .refresh-btn{background:#a50034;color:#fff;padding:11px 18px;border-radius:10px;font-size:13px}.refresh-btn:disabled{opacity:.65;cursor:wait}.footer-note{margin-top:10px}
+
+/* Mobile viewport fit and touch behaviour */
+html{width:100%;min-height:100%;overflow-x:hidden;touch-action:pan-x pan-y}
+body{width:100%;min-height:100dvh;overflow-x:hidden;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+header{padding-top:calc(14px + env(safe-area-inset-top))}
+main{width:100%;max-width:760px;margin-inline:auto;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+button,input,textarea{touch-action:manipulation}
+@media(max-width:380px){main{padding-left:10px;padding-right:10px}.toolbar{gap:6px}.toolbar button{padding:10px 7px;font-size:12px}.save-state{font-size:10px}}
