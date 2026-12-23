@@ -18,8 +18,14 @@
 </section>
 <div class="list-head"><div><h2>Shopping list</h2><p id="summary">0 items</p></div><button id="clearBtn" class="danger">Clear all</button></div>
 <div id="categories" class="categories"></div>
-<section class="notes"><label for="listName">List name <span>(optional)</span></label><input id="listName" maxlength="50" placeholder="e.g. Weekly shop"></section>
-<footer>Stored on this device · Works offline</footer>
+<section class="notes">
+<label for="listName">List name <span>(optional)</span></label>
+<input id="listName" maxlength="50" placeholder="e.g. Weekly shop">
+<label for="extraNotes" class="note-label">Additional notes <span>(printed at the bottom)</span></label>
+<textarea id="extraNotes" rows="3" maxlength="1200" placeholder="Add reminders or anything else…"></textarea>
+<label class="receipt-toggle"><input type="checkbox" id="receiptStyle"> Receipt-style formatting <span>(till receipt look)</span></label>
+</section>
+<footer><button id="refreshBtn" class="refresh-btn" type="button">↻ Check for app updates</button><div class="footer-note">Stored on this device · Works offline</div></footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
