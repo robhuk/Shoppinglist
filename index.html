@@ -12,10 +12,23 @@
 <section class="toolbar">
   <button id="copyBtn" class="secondary">Copy list</button>
   <button id="printBtn" class="secondary">Print list</button>
-  <button id="thermalBtn" class="secondary">50 mm print</button>
+  <button id="thermalBtn" class="secondary">Narrow print</button>
   <button id="imageBtn" class="secondary">Save image</button>
-  <button id="thermalImageBtn" class="secondary">50 mm image</button>
+  <button id="thermalImageBtn" class="secondary">Narrow image</button>
+  <label class="print-style-control" for="printStyle">Print format
+    <select id="printStyle">
+      <option value="a4">A4 standard</option>
+      <option value="a4compact">A4 compact</option>
+      <option value="narrow">Universal narrow roll printer</option>
+      <option value="dotmatrix">Dot matrix / tractor-feed</option>
+      <option value="large">Large text</option>
+    </select>
+  </label>
 </section>
+<div class="custom-category-tools">
+  <input id="newCategoryName" class="input" maxlength="40" placeholder="Add a custom shop/category">
+  <button id="addCategoryBtn" class="secondary">＋ Add shop/category</button>
+</div>
 <div class="list-head"><div><h2>Shopping list</h2><p id="summary">0 items</p></div><button id="clearBtn" class="danger">Clear all</button></div>
 <div id="categories" class="categories"></div>
 <section class="notes">
@@ -25,23 +38,27 @@
 <textarea id="extraNotes" rows="3" maxlength="1200" placeholder="Add reminders or anything else…"></textarea>
 <label class="receipt-toggle"><input type="checkbox" id="receiptStyle"> Receipt-style formatting <span>(till receipt look)</span></label>
 </section>
-<footer><button id="refreshBtn" class="refresh-btn" type="button">↻ Check for app updates</button><div class="footer-note">Stored on this device · Works offline</div></footer>
+<footer><button id="settingsBtn" class="settings-btn" type="button">⚙ Settings</button><div class="footer-note">Stored on this device · Works offline</div></footer>
 </main>
+<div id="settingsOverlay" class="settings-overlay" aria-hidden="true">
+  <section class="settings-popup" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="closeSettingsBtn" class="settings-close" type="button" aria-label="Close settings">✕</button></div>
+    <label for="printFont">Print font style</label>
+    <select id="printFont" class="settings-select">
+      <option value="standard">Standard</option>
+      <option value="dotmatrix">Dot matrix</option>
+      <option value="thermal">Thermal printer</option>
+      <option value="typewriter">Old typewriter</option>
+    </select>
+    <label for="textSizeSelect">App text size</label>
+    <select id="textSizeSelect" class="settings-select">
+      <option value="1.25">Normal (+25%)</option>
+      <option value="1.5" selected>Large (+50%)</option>
+      <option value="1.75">Extra large (+75%)</option>
+      <option value="2">Largest (+100%)</option>
+    </select>
+    <button id="refreshBtn" class="refresh-btn" type="button">↻ Check for app updates</button>
+  </section>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
-
-<section class="text-size-setting" aria-label="Text size settings">
-  <label for="textSizeSelect">Text size</label>
-  <select id="textSizeSelect">
-    <option value="1.25">Normal</option>
-    <option value="1.5" selected>Large (+50%)</option>
-    <option value="1.75">Extra large (+75%)</option>
-    <option value="2">Largest (+100%)</option>
-  </select>
-</section>
-</body></html>
-<style>
-.text-size-setting{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fff}
-.text-size-setting label{font-weight:700}
-.text-size-setting select{font:inherit;padding:8px;border:1px solid #aaa;border-radius:7px;max-width:100%}
-</style>

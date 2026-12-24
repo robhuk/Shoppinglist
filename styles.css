@@ -16,3 +16,37 @@ button,input,textarea{touch-action:manipulation}
 :root { --shoplist-text-scale: 1.5; }
 html { font-size: calc(100% * var(--shoplist-text-scale)); }
 body { font-size: 1rem; }
+
+/* Shop management and print format controls */
+.print-style-control{grid-column:1/-1;display:flex;align-items:center;gap:9px;background:#fff;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700}
+.print-style-control select{flex:1;min-width:0;padding:9px;border:1px solid #ddd;border-radius:8px;font:inherit;background:#fff}
+.custom-category-tools{display:flex;gap:8px;margin:-7px 0 14px}
+.custom-category-tools .input{flex:1;min-width:0}
+.category{min-width:0}
+.cat-title{gap:8px;cursor:pointer}
+.cat-toggle{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:transparent;padding:3px 0;text-align:left;color:inherit}
+.cat-toggle h3{font:700 15px inherit;margin:0}
+.cat-chevron{font-size:14px;color:#888;transition:transform .15s}
+.category.collapsed .cat-chevron{transform:rotate(-90deg)}
+.category.collapsed .category-body{display:none}
+.cat-actions{display:flex;align-items:center;gap:5px}
+.cat-delete,.shop-delete{background:#fbe8ed;color:#a50034;padding:5px 8px;font-size:13px}
+.shop-list{display:grid;gap:6px;margin:0 0 9px}
+.shop-row{margin:0}
+.shop-row .input{font-size:13px}
+.add-shop-btn{background:#f4f4f5;color:#555;padding:7px 10px;font-size:12px}
+@media(max-width:420px){.custom-category-tools{flex-direction:column}.custom-category-tools button{width:100%}}
+@media print{.preview-close{display:none!important}}
+
+/* Settings modal */
+.settings-btn{background:#a50034;color:#fff;padding:12px 22px;font-size:14px;min-width:150px}
+.settings-overlay{display:none;position:fixed;inset:0;z-index:10000;background:#0008;padding:18px;align-items:center;justify-content:center}
+.settings-overlay.open{display:flex}
+.settings-popup{width:min(100%,420px);max-height:85dvh;overflow:auto;background:#fff;border-radius:16px;padding:18px;box-shadow:0 12px 40px #0004}
+.settings-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.settings-heading h2{font-size:20px;margin:0}
+.settings-close{background:#fbe8ed;color:#a50034;font-size:18px;padding:8px 12px}
+.settings-popup>label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+.settings-select{display:block;width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;background:#fff;font:inherit}
+.settings-popup .refresh-btn{display:block;width:100%;margin-top:20px}
+body.settings-open{overflow:hidden}
