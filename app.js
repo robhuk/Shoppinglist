@@ -267,3 +267,17 @@ render();
   overlay.addEventListener("click",e=>{if(e.target===overlay)closeSettings()});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))closeSettings()});
 })();
+
+// Suppress iOS Safari pinch and gesture zoom while retaining vertical scrolling.
+(() => {
+  const stop = e => e.preventDefault();
+  document.addEventListener("gesturestart", stop, {passive:false});
+  document.addEventListener("gesturechange", stop, {passive:false});
+  document.addEventListener("gestureend", stop, {passive:false});
+  let lastEnd = 0;
+  document.addEventListener("touchend", e => {
+    const now = Date.now();
+    if (now-lastEnd <= 300 && !e.target.closest("input,textarea,select,button")) e.preventDefault();
+    lastEnd = now;
+  }, {passive:false});
+})();

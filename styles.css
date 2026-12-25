@@ -53,3 +53,21 @@ body.settings-open{overflow:hidden}
 
 /* Hide removed per-category Add shop button. */
 .add-shop-btn{display:none!important}
+
+/* Fit-to-screen mobile layout and disable page zoom/text selection. */
+html,body{width:100%;max-width:100%;min-height:100%;overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,.item,.cat-title,.cat-toggle,.category{touch-action:manipulation}
+img,svg{max-width:100%}
+main,header,.categories,.category,.toolbar,.notes,footer{min-width:0;max-width:100%}
+input,textarea,select,button{max-width:100%}
+@media(max-width:600px){
+ main{width:100%;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+ .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toolbar>*{min-width:0}
+ .categories{grid-template-columns:minmax(0,1fr)}
+ .category{width:100%;overflow:hidden}
+ .shop-row,.add-row,.custom-category-tools{min-width:0;max-width:100%}
+ .input,input,textarea,select{min-width:0}
+}
