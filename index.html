@@ -11,19 +11,10 @@
 <main>
 <section class="toolbar">
   <button id="copyBtn" class="secondary">Copy list</button>
-  <button id="printBtn" class="secondary">Print list</button>
-  <button id="thermalBtn" class="secondary">Narrow print</button>
+  <button id="printBtn" class="secondary">A4 standard</button>
+  <button id="thermalBtn" class="secondary">Printer roll (narrow)</button>
   <button id="imageBtn" class="secondary">Save image</button>
   <button id="thermalImageBtn" class="secondary">Narrow image</button>
-  <label class="print-style-control" for="printStyle">Print format
-    <select id="printStyle">
-      <option value="a4">A4 standard</option>
-      <option value="a4compact">A4 compact</option>
-      <option value="narrow">Universal narrow roll printer</option>
-      <option value="dotmatrix">Dot matrix / tractor-feed</option>
-      <option value="large">Large text</option>
-    </select>
-  </label>
 </section>
 <div class="custom-category-tools">
   <input id="newCategoryName" class="input" maxlength="40" placeholder="Add a custom shop/category">
@@ -36,19 +27,18 @@
 <input id="listName" maxlength="50" placeholder="e.g. Weekly shop">
 <label for="extraNotes" class="note-label">Additional notes <span>(printed at the bottom)</span></label>
 <textarea id="extraNotes" rows="3" maxlength="1200" placeholder="Add reminders or anything else…"></textarea>
-<label class="receipt-toggle"><input type="checkbox" id="receiptStyle"> Receipt-style formatting <span>(till receipt look)</span></label>
 </section>
 <footer><button id="settingsBtn" class="settings-btn" type="button">⚙ Settings</button><div class="footer-note">Stored on this device · Works offline</div></footer>
 </main>
 <div id="settingsOverlay" class="settings-overlay" aria-hidden="true">
   <section class="settings-popup" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="closeSettingsBtn" class="settings-close" type="button" aria-label="Close settings">✕</button></div>
-    <label for="printFont">Print font style</label>
+    <label for="printFont">Print and image font</label>
     <select id="printFont" class="settings-select">
-      <option value="standard">Standard</option>
-      <option value="dotmatrix">Dot matrix</option>
-      <option value="thermal">Thermal printer</option>
-      <option value="typewriter">Old typewriter</option>
+      <option value="normal">Normal font</option>
+      <option value="dotmatrix">Dot matrix receipt style</option>
+      <option value="bold">Bold</option>
+      <option value="large">Large text</option>
     </select>
     <label for="textSizeSelect">App text size</label>
     <select id="textSizeSelect" class="settings-select">
